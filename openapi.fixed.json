@@ -1,0 +1,2412 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "OpenFIGI API",
+    "description": "A free \u0026 open API for FIGI discovery.",
+    "termsOfService": "https://openfigi.com/docs/terms-of-service",
+    "contact": {
+      "name": "OpenFIGI API Support",
+      "url": "https://www.openfigi.com/feedback",
+      "email": "support@openfigi.com"
+    },
+    "license": {
+      "name": "Apache 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
+    },
+    "version": "2.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.openfigi.com/v3",
+      "description": "Production Tier",
+      "variables": {
+        "basePath": {
+          "default": "v3",
+          "enum": [
+            "v3",
+            "v2"
+          ]
+        }
+      }
+    }
+  ],
+  "paths": {
+    "/mapping": {
+      "post": {
+        "description": "Allows mapping from third-party identifiers to FIGIs.",
+        "operationId": "PostMapping",
+        "requestBody": {
+          "description": "A list of third-party identifiers and extra filters.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostMappingRequest"
+              },
+              "examples": {
+                "simple": {
+                  "$ref": "#/components/examples/simpleMappingRequest"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A list of FIGIs and their metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostMapping200Response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request (body).",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostMapping400HtmlResponseSchema"
+                },
+                "examples": {
+                  "generic": {
+                    "value": "Bad request."
+                  },
+                  "invalid_enum": {
+                    "value": "Invalid enum field."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostMapping401HtmlResponseSchema"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method Not Allowed.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostMapping405HtmlResponseSchema"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostMapping406HtmlResponseSchema"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostMapping415HtmlResponseSchema"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostMapping429HtmlResponseSchema"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostMapping500HtmlResponseSchema"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostMapping503HtmlResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mapping/values/{key}": {
+      "get": {
+        "description": "Get values for enum-like fields.",
+        "operationId": "GetMappingValuesByKey",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "description": "Key of MappingJob for which to get possible values.",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/GetMappingValuesByKeyKeyParameter"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The list of values.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InlineResponse200"
+                },
+                "examples": {
+                  "idType": {
+                    "value": [
+                      "ID_BB",
+                      "ID_CINS",
+                      "ID_CUSIP"
+                    ]
+                  },
+                  "marketSecDes": {
+                    "value": [
+                      "Comdty",
+                      "Corp",
+                      "Curncy"
+                    ]
+                  },
+                  "currency": {
+                    "value": [
+                      "USD",
+                      "GBP",
+                      "EUR",
+                      "JPY"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request (body).",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetMappingValuesByKey400HtmlResponseSchema"
+                },
+                "examples": {
+                  "generic": {
+                    "value": "Bad request."
+                  },
+                  "invalid_enum": {
+                    "value": "Invalid enum field."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetMappingValuesByKey401HtmlResponseSchema"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method Not Allowed.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetMappingValuesByKey405HtmlResponseSchema"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetMappingValuesByKey406HtmlResponseSchema"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetMappingValuesByKey415HtmlResponseSchema"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetMappingValuesByKey429HtmlResponseSchema"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetMappingValuesByKey500HtmlResponseSchema"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetMappingValuesByKey503HtmlResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/search": {
+      "post": {
+        "description": "Search for FIGIs using key words and other filters.",
+        "operationId": "PostSearch",
+        "requestBody": {
+          "description": "Search query object",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchRequest"
+              },
+              "examples": {
+                "simple": {
+                  "$ref": "#/components/examples/simpleSearchRequest"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A list of FIGIs and their metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostSearch200Response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request (body).",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostSearch400HtmlResponseSchema"
+                },
+                "examples": {
+                  "generic": {
+                    "value": "Bad request."
+                  },
+                  "invalid_enum": {
+                    "value": "Invalid enum field."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostSearch401HtmlResponseSchema"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method Not Allowed.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostSearch405HtmlResponseSchema"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostSearch406HtmlResponseSchema"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostSearch415HtmlResponseSchema"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostSearch429HtmlResponseSchema"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostSearch500HtmlResponseSchema"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostSearch503HtmlResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/filter": {
+      "post": {
+        "description": "Search for FIGIs using key words and other filters. The results are listed alphabetically by FIGI and include the number of results.",
+        "operationId": "PostFilter",
+        "requestBody": {
+          "description": "Filter query object",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FilterRequest"
+              },
+              "examples": {
+                "simple": {
+                  "$ref": "#/components/examples/simpleFilterRequest"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A list of FIGIs and their metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostFilter200Response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request (body).",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostFilter400HtmlResponseSchema"
+                },
+                "examples": {
+                  "generic": {
+                    "value": "Bad request."
+                  },
+                  "invalid_enum": {
+                    "value": "Invalid enum field."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostFilter401HtmlResponseSchema"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method Not Allowed.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostFilter405HtmlResponseSchema"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostFilter406HtmlResponseSchema"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostFilter415HtmlResponseSchema"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostFilter429HtmlResponseSchema"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostFilter500HtmlResponseSchema"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable.",
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostFilter503HtmlResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "StateCode": {
+        "enum": [
+          "AB",
+          "AC",
+          "AH",
+          "AK",
+          "AL",
+          "AM",
+          "AR",
+          "AS",
+          "AT",
+          "AZ",
+          "BC",
+          "BJ",
+          "CA",
+          "CB",
+          "CO",
+          "CQ",
+          "CT",
+          "CZ",
+          "DC",
+          "DE",
+          "EH",
+          "FH",
+          "FI",
+          "FJ",
+          "FL",
+          "FO",
+          "FS",
+          "GA",
+          "GD",
+          "GF",
+          "GM",
+          "GS",
+          "GU",
+          "GX",
+          "GZ",
+          "HA",
+          "HB",
+          "HE",
+          "HG",
+          "HI",
+          "HL",
+          "HN",
+          "HO",
+          "HS",
+          "IA",
+          "ID",
+          "IG",
+          "IK",
+          "IL",
+          "IN",
+          "IT",
+          "JL",
+          "JS",
+          "JX",
+          "KA",
+          "KC",
+          "KN",
+          "KO",
+          "KS",
+          "KT",
+          "KU",
+          "KY",
+          "LA",
+          "LN",
+          "MA",
+          "MB",
+          "MD",
+          "ME",
+          "MG",
+          "MI",
+          "MN",
+          "MO",
+          "MS",
+          "MT",
+          "MZ",
+          "NB",
+          "NC",
+          "ND",
+          "NE",
+          "NG",
+          "NH",
+          "NJ",
+          "NL",
+          "NM",
+          "NN",
+          "NR",
+          "NS",
+          "NT",
+          "NU",
+          "NV",
+          "NW",
+          "NX",
+          "NY",
+          "OH",
+          "OK",
+          "ON",
+          "OR",
+          "OS",
+          "OT",
+          "OY",
+          "PA",
+          "PE",
+          "PR",
+          "QC",
+          "QH",
+          "QL",
+          "RI",
+          "SA",
+          "SC",
+          "SD",
+          "SH",
+          "SI",
+          "SK",
+          "SN",
+          "ST",
+          "SX",
+          "SZ",
+          "TA",
+          "TG",
+          "TJ",
+          "TK",
+          "TN",
+          "TS",
+          "TT",
+          "TX",
+          "TY",
+          "UT",
+          "VA",
+          "VI",
+          "VT",
+          "WA",
+          "WI",
+          "WK",
+          "WV",
+          "WY",
+          "XJ",
+          "XZ",
+          "YA",
+          "YN",
+          "YT",
+          "YU",
+          "ZJ"
+        ],
+        "type": "string",
+        "nullable": true,
+        "x-ms-enum": {
+          "name": "StateCode",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "AB",
+              "name": "Ab"
+            },
+            {
+              "value": "AC",
+              "name": "Ac"
+            },
+            {
+              "value": "AH",
+              "name": "Ah"
+            },
+            {
+              "value": "AK",
+              "name": "Ak"
+            },
+            {
+              "value": "AL",
+              "name": "Al"
+            },
+            {
+              "value": "AM",
+              "name": "Am"
+            },
+            {
+              "value": "AR",
+              "name": "Ar"
+            },
+            {
+              "value": "AS",
+              "name": "AsValue"
+            },
+            {
+              "value": "AT",
+              "name": "At"
+            },
+            {
+              "value": "AZ",
+              "name": "Az"
+            },
+            {
+              "value": "BC",
+              "name": "Bc"
+            },
+            {
+              "value": "BJ",
+              "name": "Bj"
+            },
+            {
+              "value": "CA",
+              "name": "Ca"
+            },
+            {
+              "value": "CB",
+              "name": "Cb"
+            },
+            {
+              "value": "CO",
+              "name": "Co"
+            },
+            {
+              "value": "CQ",
+              "name": "Cq"
+            },
+            {
+              "value": "CT",
+              "name": "Ct"
+            },
+            {
+              "value": "CZ",
+              "name": "Cz"
+            },
+            {
+              "value": "DC",
+              "name": "Dc"
+            },
+            {
+              "value": "DE",
+              "name": "De"
+            },
+            {
+              "value": "EH",
+              "name": "Eh"
+            },
+            {
+              "value": "FH",
+              "name": "Fh"
+            },
+            {
+              "value": "FI",
+              "name": "Fi"
+            },
+            {
+              "value": "FJ",
+              "name": "Fj"
+            },
+            {
+              "value": "FL",
+              "name": "Fl"
+            },
+            {
+              "value": "FO",
+              "name": "Fo"
+            },
+            {
+              "value": "FS",
+              "name": "Fs"
+            },
+            {
+              "value": "GA",
+              "name": "Ga"
+            },
+            {
+              "value": "GD",
+              "name": "Gd"
+            },
+            {
+              "value": "GF",
+              "name": "Gf"
+            },
+            {
+              "value": "GM",
+              "name": "Gm"
+            },
+            {
+              "value": "GS",
+              "name": "Gs"
+            },
+            {
+              "value": "GU",
+              "name": "Gu"
+            },
+            {
+              "value": "GX",
+              "name": "Gx"
+            },
+            {
+              "value": "GZ",
+              "name": "Gz"
+            },
+            {
+              "value": "HA",
+              "name": "Ha"
+            },
+            {
+              "value": "HB",
+              "name": "Hb"
+            },
+            {
+              "value": "HE",
+              "name": "He"
+            },
+            {
+              "value": "HG",
+              "name": "Hg"
+            },
+            {
+              "value": "HI",
+              "name": "Hi"
+            },
+            {
+              "value": "HL",
+              "name": "Hl"
+            },
+            {
+              "value": "HN",
+              "name": "Hn"
+            },
+            {
+              "value": "HO",
+              "name": "Ho"
+            },
+            {
+              "value": "HS",
+              "name": "Hs"
+            },
+            {
+              "value": "IA",
+              "name": "Ia"
+            },
+            {
+              "value": "ID",
+              "name": "Id"
+            },
+            {
+              "value": "IG",
+              "name": "Ig"
+            },
+            {
+              "value": "IK",
+              "name": "Ik"
+            },
+            {
+              "value": "IL",
+              "name": "Il"
+            },
+            {
+              "value": "IN",
+              "name": "InValue"
+            },
+            {
+              "value": "IT",
+              "name": "It"
+            },
+            {
+              "value": "JL",
+              "name": "Jl"
+            },
+            {
+              "value": "JS",
+              "name": "Js"
+            },
+            {
+              "value": "JX",
+              "name": "Jx"
+            },
+            {
+              "value": "KA",
+              "name": "Ka"
+            },
+            {
+              "value": "KC",
+              "name": "Kc"
+            },
+            {
+              "value": "KN",
+              "name": "Kn"
+            },
+            {
+              "value": "KO",
+              "name": "Ko"
+            },
+            {
+              "value": "KS",
+              "name": "Ks"
+            },
+            {
+              "value": "KT",
+              "name": "Kt"
+            },
+            {
+              "value": "KU",
+              "name": "Ku"
+            },
+            {
+              "value": "KY",
+              "name": "Ky"
+            },
+            {
+              "value": "LA",
+              "name": "La"
+            },
+            {
+              "value": "LN",
+              "name": "Ln"
+            },
+            {
+              "value": "MA",
+              "name": "Ma"
+            },
+            {
+              "value": "MB",
+              "name": "Mb"
+            },
+            {
+              "value": "MD",
+              "name": "Md"
+            },
+            {
+              "value": "ME",
+              "name": "Me"
+            },
+            {
+              "value": "MG",
+              "name": "Mg"
+            },
+            {
+              "value": "MI",
+              "name": "Mi"
+            },
+            {
+              "value": "MN",
+              "name": "Mn"
+            },
+            {
+              "value": "MO",
+              "name": "Mo"
+            },
+            {
+              "value": "MS",
+              "name": "Ms"
+            },
+            {
+              "value": "MT",
+              "name": "Mt"
+            },
+            {
+              "value": "MZ",
+              "name": "Mz"
+            },
+            {
+              "value": "NB",
+              "name": "Nb"
+            },
+            {
+              "value": "NC",
+              "name": "Nc"
+            },
+            {
+              "value": "ND",
+              "name": "Nd"
+            },
+            {
+              "value": "NE",
+              "name": "Ne"
+            },
+            {
+              "value": "NG",
+              "name": "Ng"
+            },
+            {
+              "value": "NH",
+              "name": "Nh"
+            },
+            {
+              "value": "NJ",
+              "name": "Nj"
+            },
+            {
+              "value": "NL",
+              "name": "Nl"
+            },
+            {
+              "value": "NM",
+              "name": "Nm"
+            },
+            {
+              "value": "NN",
+              "name": "Nn"
+            },
+            {
+              "value": "NR",
+              "name": "Nr"
+            },
+            {
+              "value": "NS",
+              "name": "Ns"
+            },
+            {
+              "value": "NT",
+              "name": "Nt"
+            },
+            {
+              "value": "NU",
+              "name": "Nu"
+            },
+            {
+              "value": "NV",
+              "name": "Nv"
+            },
+            {
+              "value": "NW",
+              "name": "Nw"
+            },
+            {
+              "value": "NX",
+              "name": "Nx"
+            },
+            {
+              "value": "NY",
+              "name": "Ny"
+            },
+            {
+              "value": "OH",
+              "name": "Oh"
+            },
+            {
+              "value": "OK",
+              "name": "Ok"
+            },
+            {
+              "value": "ON",
+              "name": "On"
+            },
+            {
+              "value": "OR",
+              "name": "Or"
+            },
+            {
+              "value": "OS",
+              "name": "Os"
+            },
+            {
+              "value": "OT",
+              "name": "Ot"
+            },
+            {
+              "value": "OY",
+              "name": "Oy"
+            },
+            {
+              "value": "PA",
+              "name": "Pa"
+            },
+            {
+              "value": "PE",
+              "name": "Pe"
+            },
+            {
+              "value": "PR",
+              "name": "Pr"
+            },
+            {
+              "value": "QC",
+              "name": "Qc"
+            },
+            {
+              "value": "QH",
+              "name": "Qh"
+            },
+            {
+              "value": "QL",
+              "name": "Ql"
+            },
+            {
+              "value": "RI",
+              "name": "Ri"
+            },
+            {
+              "value": "SA",
+              "name": "Sa"
+            },
+            {
+              "value": "SC",
+              "name": "Sc"
+            },
+            {
+              "value": "SD",
+              "name": "Sd"
+            },
+            {
+              "value": "SH",
+              "name": "Sh"
+            },
+            {
+              "value": "SI",
+              "name": "Si"
+            },
+            {
+              "value": "SK",
+              "name": "Sk"
+            },
+            {
+              "value": "SN",
+              "name": "Sn"
+            },
+            {
+              "value": "ST",
+              "name": "St"
+            },
+            {
+              "value": "SX",
+              "name": "Sx"
+            },
+            {
+              "value": "SZ",
+              "name": "Sz"
+            },
+            {
+              "value": "TA",
+              "name": "Ta"
+            },
+            {
+              "value": "TG",
+              "name": "Tg"
+            },
+            {
+              "value": "TJ",
+              "name": "Tj"
+            },
+            {
+              "value": "TK",
+              "name": "Tk"
+            },
+            {
+              "value": "TN",
+              "name": "Tn"
+            },
+            {
+              "value": "TS",
+              "name": "Ts"
+            },
+            {
+              "value": "TT",
+              "name": "Tt"
+            },
+            {
+              "value": "TX",
+              "name": "Tx"
+            },
+            {
+              "value": "TY",
+              "name": "Ty"
+            },
+            {
+              "value": "UT",
+              "name": "Ut"
+            },
+            {
+              "value": "VA",
+              "name": "Va"
+            },
+            {
+              "value": "VI",
+              "name": "Vi"
+            },
+            {
+              "value": "VT",
+              "name": "Vt"
+            },
+            {
+              "value": "WA",
+              "name": "Wa"
+            },
+            {
+              "value": "WI",
+              "name": "Wi"
+            },
+            {
+              "value": "WK",
+              "name": "Wk"
+            },
+            {
+              "value": "WV",
+              "name": "Wv"
+            },
+            {
+              "value": "WY",
+              "name": "Wy"
+            },
+            {
+              "value": "XJ",
+              "name": "Xj"
+            },
+            {
+              "value": "XZ",
+              "name": "Xz"
+            },
+            {
+              "value": "YA",
+              "name": "Ya"
+            },
+            {
+              "value": "YN",
+              "name": "Yn"
+            },
+            {
+              "value": "YT",
+              "name": "Yt"
+            },
+            {
+              "value": "YU",
+              "name": "Yu"
+            },
+            {
+              "value": "ZJ",
+              "name": "Zj"
+            }
+          ]
+        }
+      },
+      "NullableNumberInterval": {
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array",
+        "items": {
+          "type": "number",
+          "nullable": true
+        },
+        "description": "At least one entry should be non-null.",
+        "nullable": true
+      },
+      "NullableDateInterval": {
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "date",
+          "nullable": true
+        },
+        "description": "At least one entry should be non-null.",
+        "nullable": true
+      },
+      "MappingJob": {
+        "required": [
+          "idType",
+          "idValue"
+        ],
+        "type": "object",
+        "properties": {
+          "idType": {
+            "$ref": "#/components/schemas/MappingJobIdType"
+          },
+          "idValue": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "exchCode": {
+            "type": "string",
+            "nullable": true,
+            "example": "US"
+          },
+          "micCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "currency": {
+            "type": "string",
+            "nullable": true
+          },
+          "marketSecDes": {
+            "type": "string",
+            "nullable": true
+          },
+          "securityType": {
+            "type": "string",
+            "nullable": true,
+            "example": "Equity Option"
+          },
+          "securityType2": {
+            "type": "string",
+            "nullable": true,
+            "example": "Option"
+          },
+          "includeUnlistedEquities": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "optionType": {
+            "$ref": "#/components/schemas/MappingJobOptionType"
+          },
+          "strike": {
+            "$ref": "#/components/schemas/NullableNumberInterval"
+          },
+          "contractSize": {
+            "$ref": "#/components/schemas/NullableNumberInterval"
+          },
+          "coupon": {
+            "$ref": "#/components/schemas/NullableNumberInterval"
+          },
+          "expiration": {
+            "$ref": "#/components/schemas/NullableDateInterval"
+          },
+          "maturity": {
+            "$ref": "#/components/schemas/NullableDateInterval"
+          },
+          "stateCode": {
+            "$ref": "#/components/schemas/StateCode"
+          }
+        },
+        "description": "For V3: securityType2 is required when idType is BASE_TICKER or ID_EXCH_SYMBOL.  expiration is required when securityType2 is Option or Warrant.  maturity is required when securityType2 is Pool."
+      },
+      "SearchRequest": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "example": "Apple"
+          },
+          "start": {
+            "type": "string",
+            "description": "The number of results returned for any given request is fixed. When more results are accessible, the response will contain a next property whose value should be sent in succeeding requests as the value of the start property. This will notify the API to return the next \u0022page\u0022 of results.",
+            "example": "QW9Fc1FrSkhNREF3TVZKWVJrUTAgMQ==.dannV9BsO7PRuiC2NdA2wVaJLH3fRpeeWnu3HNM73t0="
+          },
+          "exchCode": {
+            "type": "string",
+            "nullable": true,
+            "example": "US"
+          },
+          "micCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "currency": {
+            "type": "string",
+            "nullable": true
+          },
+          "marketSecDes": {
+            "type": "string",
+            "nullable": true
+          },
+          "securityType": {
+            "type": "string",
+            "nullable": true,
+            "example": "Equity Option"
+          },
+          "securityType2": {
+            "type": "string",
+            "nullable": true,
+            "example": "Option"
+          },
+          "includeUnlistedEquities": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "optionType": {
+            "$ref": "#/components/schemas/MappingJobOptionType"
+          },
+          "strike": {
+            "$ref": "#/components/schemas/NullableNumberInterval"
+          },
+          "contractSize": {
+            "$ref": "#/components/schemas/NullableNumberInterval"
+          },
+          "coupon": {
+            "$ref": "#/components/schemas/NullableNumberInterval"
+          },
+          "expiration": {
+            "$ref": "#/components/schemas/NullableDateInterval"
+          },
+          "maturity": {
+            "$ref": "#/components/schemas/NullableDateInterval"
+          },
+          "stateCode": {
+            "$ref": "#/components/schemas/StateCode"
+          }
+        },
+        "description": "At least one property in the request object must be populated."
+      },
+      "FilterRequest": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "example": "Apple"
+          },
+          "start": {
+            "type": "string",
+            "description": "The number of results returned for any given request is fixed. When more results are accessible, the response will contain a next property whose value should be sent in succeeding requests as the value of the start property. This will notify the API to return the next \u0022page\u0022 of results.",
+            "example": "QW9Fc1FrSkhNREF3TVZKWVJrUTAgMQ==.dannV9BsO7PRuiC2NdA2wVaJLH3fRpeeWnu3HNM73t0="
+          },
+          "exchCode": {
+            "type": "string",
+            "nullable": true,
+            "example": "US"
+          },
+          "micCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "currency": {
+            "type": "string",
+            "nullable": true
+          },
+          "marketSecDes": {
+            "type": "string",
+            "nullable": true
+          },
+          "securityType": {
+            "type": "string",
+            "nullable": true,
+            "example": "Equity Option"
+          },
+          "securityType2": {
+            "type": "string",
+            "nullable": true,
+            "example": "Option"
+          },
+          "includeUnlistedEquities": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "optionType": {
+            "$ref": "#/components/schemas/MappingJobOptionType"
+          },
+          "strike": {
+            "$ref": "#/components/schemas/NullableNumberInterval"
+          },
+          "contractSize": {
+            "$ref": "#/components/schemas/NullableNumberInterval"
+          },
+          "coupon": {
+            "$ref": "#/components/schemas/NullableNumberInterval"
+          },
+          "expiration": {
+            "$ref": "#/components/schemas/NullableDateInterval"
+          },
+          "maturity": {
+            "$ref": "#/components/schemas/NullableDateInterval"
+          },
+          "stateCode": {
+            "$ref": "#/components/schemas/StateCode"
+          }
+        }
+      },
+      "FigiResult": {
+        "type": "object",
+        "properties": {
+          "figi": {
+            "type": "string",
+            "example": "BBG000B9XVV8"
+          },
+          "securityType": {
+            "type": "string",
+            "nullable": true,
+            "example": "Common Stock"
+          },
+          "marketSector": {
+            "type": "string",
+            "nullable": true,
+            "example": "Equity"
+          },
+          "ticker": {
+            "type": "string",
+            "nullable": true,
+            "example": "AAPL"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true,
+            "example": "APPLE INC"
+          },
+          "exchCode": {
+            "type": "string",
+            "nullable": true,
+            "example": "UN"
+          },
+          "shareClassFIGI": {
+            "type": "string",
+            "nullable": true,
+            "example": "BBG001S5N8V8"
+          },
+          "compositeFIGI": {
+            "type": "string",
+            "nullable": true,
+            "example": "BBG000B9XRY4"
+          },
+          "securityType2": {
+            "type": "string",
+            "nullable": true,
+            "example": "Common Stock"
+          },
+          "securityDescription": {
+            "type": "string",
+            "nullable": true,
+            "example": "AAPL"
+          },
+          "metadata": {
+            "type": "string",
+            "description": "Exists when API is unable to show non-FIGI fields.",
+            "nullable": true
+          }
+        }
+      },
+      "MappingJobResultFigiNotFound": {
+        "type": "object",
+        "properties": {
+          "warning": {
+            "type": "string"
+          }
+        }
+      },
+      "MappingJobResultFigiList": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FigiResult"
+            }
+          }
+        }
+      },
+      "MappingJobResult": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/MappingJobResultFigiList"
+          },
+          {
+            "$ref": "#/components/schemas/MappingJobResultFigiNotFound"
+          }
+        ]
+      },
+      "SearchResponseElement": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FigiResult"
+            }
+          },
+          "error": {
+            "type": "string",
+            "nullable": true,
+            "example": "query must be a non-empty string."
+          },
+          "next": {
+            "type": "string",
+            "nullable": true,
+            "example": "QW9JSVFhUkFkQ3hDUWtjd01EQkNPVmszVnprPSAx.zqwblbHbOpBKhinclIlmUiLeMkflobBlSuWyA1Q10Ac="
+          }
+        }
+      },
+      "FilterResponseElement": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number",
+            "example": 1255917
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FigiResult"
+            }
+          },
+          "error": {
+            "type": "string",
+            "nullable": true,
+            "example": "query must be a non-empty string."
+          },
+          "next": {
+            "type": "string",
+            "nullable": true,
+            "example": "QW9JSVFhUkFkQ3hDUWtjd01EQkNPVmszVnprPSAx.zqwblbHbOpBKhinclIlmUiLeMkflobBlSuWyA1Q10Ac="
+          }
+        }
+      },
+      "InlineResponse200": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "PostMappingRequest": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/MappingJob"
+        }
+      },
+      "PostMapping200Response": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/MappingJobResult"
+        }
+      },
+      "PostMapping400HtmlResponseSchema": {
+        "type": "string"
+      },
+      "PostMapping401HtmlResponseSchema": {
+        "type": "string",
+        "example": "Invalid API key."
+      },
+      "PostMapping405HtmlResponseSchema": {
+        "type": "string",
+        "example": "Invalid HTTP method."
+      },
+      "PostMapping406HtmlResponseSchema": {
+        "type": "string",
+        "example": "Unsupported \u0027Accept\u0027 type."
+      },
+      "PostMapping415HtmlResponseSchema": {
+        "type": "string",
+        "example": "Invalid Content-Type. Should be text/json or application/json with valid charset."
+      },
+      "PostMapping429HtmlResponseSchema": {
+        "type": "string",
+        "example": "Rate limit reached. Please back off your requests."
+      },
+      "PostMapping500HtmlResponseSchema": {
+        "type": "string",
+        "example": "Internal server error."
+      },
+      "PostMapping503HtmlResponseSchema": {
+        "type": "string",
+        "example": "Service Unavailable."
+      },
+      "GetMappingValuesByKey400HtmlResponseSchema": {
+        "type": "string"
+      },
+      "GetMappingValuesByKey401HtmlResponseSchema": {
+        "type": "string",
+        "example": "Invalid API key."
+      },
+      "GetMappingValuesByKey405HtmlResponseSchema": {
+        "type": "string",
+        "example": "Invalid HTTP method."
+      },
+      "GetMappingValuesByKey406HtmlResponseSchema": {
+        "type": "string",
+        "example": "Unsupported \u0027Accept\u0027 type."
+      },
+      "GetMappingValuesByKey415HtmlResponseSchema": {
+        "type": "string",
+        "example": "Invalid Content-Type. Should be text/json or application/json with valid charset."
+      },
+      "GetMappingValuesByKey429HtmlResponseSchema": {
+        "type": "string",
+        "example": "Rate limit reached. Please back off your requests."
+      },
+      "GetMappingValuesByKey500HtmlResponseSchema": {
+        "type": "string",
+        "example": "Internal server error."
+      },
+      "GetMappingValuesByKey503HtmlResponseSchema": {
+        "type": "string",
+        "example": "Service Unavailable."
+      },
+      "PostSearch200Response": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/SearchResponseElement"
+        }
+      },
+      "PostSearch400HtmlResponseSchema": {
+        "type": "string"
+      },
+      "PostSearch401HtmlResponseSchema": {
+        "type": "string",
+        "example": "Invalid API key."
+      },
+      "PostSearch405HtmlResponseSchema": {
+        "type": "string",
+        "example": "Invalid HTTP method."
+      },
+      "PostSearch406HtmlResponseSchema": {
+        "type": "string",
+        "example": "Unsupported \u0027Accept\u0027 type."
+      },
+      "PostSearch415HtmlResponseSchema": {
+        "type": "string",
+        "example": "Invalid Content-Type. Should be text/json or application/json with valid charset."
+      },
+      "PostSearch429HtmlResponseSchema": {
+        "type": "string",
+        "example": "Rate limit reached. Please back off your requests."
+      },
+      "PostSearch500HtmlResponseSchema": {
+        "type": "string",
+        "example": "Internal server error."
+      },
+      "PostSearch503HtmlResponseSchema": {
+        "type": "string",
+        "example": "Service Unavailable."
+      },
+      "PostFilter200Response": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/FilterResponseElement"
+        }
+      },
+      "PostFilter400HtmlResponseSchema": {
+        "type": "string"
+      },
+      "PostFilter401HtmlResponseSchema": {
+        "type": "string",
+        "example": "Invalid API key."
+      },
+      "PostFilter405HtmlResponseSchema": {
+        "type": "string",
+        "example": "Invalid HTTP method."
+      },
+      "PostFilter406HtmlResponseSchema": {
+        "type": "string",
+        "example": "Unsupported \u0027Accept\u0027 type."
+      },
+      "PostFilter415HtmlResponseSchema": {
+        "type": "string",
+        "example": "Invalid Content-Type. Should be text/json or application/json with valid charset."
+      },
+      "PostFilter429HtmlResponseSchema": {
+        "type": "string",
+        "example": "Rate limit reached. Please back off your requests."
+      },
+      "PostFilter500HtmlResponseSchema": {
+        "type": "string",
+        "example": "Internal server error."
+      },
+      "PostFilter503HtmlResponseSchema": {
+        "type": "string",
+        "example": "Service Unavailable."
+      },
+      "Value400ResponseHtmlContent": {
+        "type": "string"
+      },
+      "Value401ResponseHtmlContent": {
+        "type": "string",
+        "example": "Invalid API key."
+      },
+      "Value404ResponseHtmlContent": {
+        "type": "string",
+        "example": "Invalid url."
+      },
+      "Value405ResponseHtmlContent": {
+        "type": "string",
+        "example": "Invalid HTTP method."
+      },
+      "Value406ResponseHtmlContent": {
+        "type": "string",
+        "example": "Unsupported \u0027Accept\u0027 type."
+      },
+      "Value413ResponseHtmlContent": {
+        "type": "string",
+        "example": "Payload too large."
+      },
+      "Value415ResponseHtmlContent": {
+        "type": "string",
+        "example": "Invalid Content-Type. Should be text/json or application/json with valid charset."
+      },
+      "Value429ResponseHtmlContent": {
+        "type": "string",
+        "example": "Rate limit reached. Please back off your requests."
+      },
+      "Value500ResponseHtmlContent": {
+        "type": "string",
+        "example": "Internal server error."
+      },
+      "Value503ResponseHtmlContent": {
+        "type": "string",
+        "example": "Service Unavailable."
+      },
+      "MappingJobIdType": {
+        "enum": [
+          "ID_ISIN",
+          "ID_BB_UNIQUE",
+          "ID_SEDOL",
+          "ID_COMMON",
+          "ID_WERTPAPIER",
+          "ID_CUSIP",
+          "ID_BB",
+          "ID_ITALY",
+          "ID_EXCH_SYMBOL",
+          "ID_FULL_EXCHANGE_SYMBOL",
+          "COMPOSITE_ID_BB_GLOBAL",
+          "ID_BB_GLOBAL_SHARE_CLASS_LEVEL",
+          "ID_BB_SEC_NUM_DES",
+          "ID_BB_GLOBAL",
+          "TICKER",
+          "ID_CUSIP_8_CHR",
+          "OCC_SYMBOL",
+          "UNIQUE_ID_FUT_OPT",
+          "OPRA_SYMBOL",
+          "TRADING_SYSTEM_IDENTIFIER",
+          "ID_CINS",
+          "ID_SHORT_CODE",
+          "BASE_TICKER",
+          "VENDOR_INDEX_CODE"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "MappingJobIdType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ID_ISIN",
+              "name": "IdIsin"
+            },
+            {
+              "value": "ID_BB_UNIQUE",
+              "name": "IdBbUnique"
+            },
+            {
+              "value": "ID_SEDOL",
+              "name": "IdSedol"
+            },
+            {
+              "value": "ID_COMMON",
+              "name": "IdCommon"
+            },
+            {
+              "value": "ID_WERTPAPIER",
+              "name": "IdWertpapier"
+            },
+            {
+              "value": "ID_CUSIP",
+              "name": "IdCusip"
+            },
+            {
+              "value": "ID_BB",
+              "name": "IdBb"
+            },
+            {
+              "value": "ID_ITALY",
+              "name": "IdItaly"
+            },
+            {
+              "value": "ID_EXCH_SYMBOL",
+              "name": "IdExchSymbol"
+            },
+            {
+              "value": "ID_FULL_EXCHANGE_SYMBOL",
+              "name": "IdFullExchangeSymbol"
+            },
+            {
+              "value": "COMPOSITE_ID_BB_GLOBAL",
+              "name": "CompositeIdBbGlobal"
+            },
+            {
+              "value": "ID_BB_GLOBAL_SHARE_CLASS_LEVEL",
+              "name": "IdBbGlobalShareClassLevel"
+            },
+            {
+              "value": "ID_BB_SEC_NUM_DES",
+              "name": "IdBbSecNumDes"
+            },
+            {
+              "value": "ID_BB_GLOBAL",
+              "name": "IdBbGlobal"
+            },
+            {
+              "value": "TICKER",
+              "name": "Ticker"
+            },
+            {
+              "value": "ID_CUSIP_8_CHR",
+              "name": "IdCusip8Chr"
+            },
+            {
+              "value": "OCC_SYMBOL",
+              "name": "OccSymbol"
+            },
+            {
+              "value": "UNIQUE_ID_FUT_OPT",
+              "name": "UniqueIdFutOpt"
+            },
+            {
+              "value": "OPRA_SYMBOL",
+              "name": "OpraSymbol"
+            },
+            {
+              "value": "TRADING_SYSTEM_IDENTIFIER",
+              "name": "TradingSystemIdentifier"
+            },
+            {
+              "value": "ID_CINS",
+              "name": "IdCins"
+            },
+            {
+              "value": "ID_SHORT_CODE",
+              "name": "IdShortCode"
+            },
+            {
+              "value": "BASE_TICKER",
+              "name": "BaseTicker"
+            },
+            {
+              "value": "VENDOR_INDEX_CODE",
+              "name": "VendorIndexCode"
+            }
+          ]
+        }
+      },
+      "MappingJobOptionType": {
+        "enum": [
+          "Put",
+          "Call"
+        ],
+        "type": "string",
+        "nullable": true
+      },
+      "GetMappingValuesByKeyKeyParameter": {
+        "enum": [
+          "idType",
+          "exchCode",
+          "micCode",
+          "currency",
+          "marketSecDes",
+          "securityType",
+          "securityType2"
+        ],
+        "type": "string",
+        "example": "idType",
+        "x-ms-enum": {
+          "name": "GetMappingValuesByKeyKeyParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "idType",
+              "name": "IdType"
+            },
+            {
+              "value": "exchCode",
+              "name": "ExchCode"
+            },
+            {
+              "value": "micCode",
+              "name": "MicCode"
+            },
+            {
+              "value": "currency",
+              "name": "Currency"
+            },
+            {
+              "value": "marketSecDes",
+              "name": "MarketSecDes"
+            },
+            {
+              "value": "securityType",
+              "name": "SecurityType"
+            },
+            {
+              "value": "securityType2",
+              "name": "SecurityType2"
+            }
+          ]
+        }
+      }
+    },
+    "responses": {
+      "400": {
+        "description": "Invalid request (body).",
+        "content": {
+          "text/html; charset=utf-8": {
+            "schema": {
+              "$ref": "#/components/schemas/Value400ResponseHtmlContent"
+            },
+            "examples": {
+              "generic": {
+                "value": "Bad request."
+              },
+              "invalid_enum": {
+                "value": "Invalid enum field."
+              }
+            }
+          }
+        }
+      },
+      "401": {
+        "description": "Unauthorized.",
+        "content": {
+          "text/html; charset=utf-8": {
+            "schema": {
+              "$ref": "#/components/schemas/Value401ResponseHtmlContent"
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Not Found",
+        "content": {
+          "text/html; charset=utf-8": {
+            "schema": {
+              "$ref": "#/components/schemas/Value404ResponseHtmlContent"
+            }
+          }
+        }
+      },
+      "405": {
+        "description": "Method Not Allowed.",
+        "content": {
+          "text/html; charset=utf-8": {
+            "schema": {
+              "$ref": "#/components/schemas/Value405ResponseHtmlContent"
+            }
+          }
+        }
+      },
+      "406": {
+        "description": "Not Acceptable.",
+        "content": {
+          "text/html; charset=utf-8": {
+            "schema": {
+              "$ref": "#/components/schemas/Value406ResponseHtmlContent"
+            }
+          }
+        }
+      },
+      "413": {
+        "description": "Content Too Large",
+        "content": {
+          "text/html; charset=utf-8": {
+            "schema": {
+              "$ref": "#/components/schemas/Value413ResponseHtmlContent"
+            }
+          }
+        }
+      },
+      "415": {
+        "description": "Unsupported Media Type.",
+        "content": {
+          "text/html; charset=utf-8": {
+            "schema": {
+              "$ref": "#/components/schemas/Value415ResponseHtmlContent"
+            }
+          }
+        }
+      },
+      "429": {
+        "description": "Too Many Requests.",
+        "content": {
+          "text/html; charset=utf-8": {
+            "schema": {
+              "$ref": "#/components/schemas/Value429ResponseHtmlContent"
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Internal Server Error.",
+        "content": {
+          "text/html; charset=utf-8": {
+            "schema": {
+              "$ref": "#/components/schemas/Value500ResponseHtmlContent"
+            }
+          }
+        }
+      },
+      "503": {
+        "description": "Service Unavailable.",
+        "content": {
+          "text/html; charset=utf-8": {
+            "schema": {
+              "$ref": "#/components/schemas/Value503ResponseHtmlContent"
+            }
+          }
+        }
+      }
+    },
+    "examples": {
+      "simpleMappingRequest": {
+        "summary": "Simple mapping request",
+        "value": [
+          {
+            "idType": "ID_BB_GLOBAL",
+            "idValue": "BBG000BLNNH6"
+          }
+        ]
+      },
+      "simpleSearchRequest": {
+        "summary": "Simple search request",
+        "value": {
+          "query": "ibm",
+          "exchCode": "US"
+        }
+      },
+      "simpleFilterRequest": {
+        "summary": "Simple filter request",
+        "value": {
+          "query": "ibm",
+          "exchCode": "US"
+        }
+      }
+    },
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "name": "X-OPENFIGI-APIKEY",
+        "in": "header"
+      }
+    }
+  },
+  "security": [
+    {},
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "x-client-unused-schemas": {
+    "CommonSearchMappingRequest": {
+      "type": "object",
+      "properties": {
+        "exchCode": {
+          "type": "string",
+          "nullable": true,
+          "example": "US"
+        },
+        "micCode": {
+          "type": "string",
+          "nullable": true
+        },
+        "currency": {
+          "type": "string",
+          "nullable": true
+        },
+        "marketSecDes": {
+          "type": "string",
+          "nullable": true
+        },
+        "securityType": {
+          "type": "string",
+          "nullable": true,
+          "example": "Equity Option"
+        },
+        "securityType2": {
+          "type": "string",
+          "nullable": true,
+          "example": "Option"
+        },
+        "includeUnlistedEquities": {
+          "type": "boolean",
+          "nullable": true
+        },
+        "optionType": {
+          "$ref": "#/components/schemas/MappingJobOptionType"
+        },
+        "strike": {
+          "$ref": "#/components/schemas/NullableNumberInterval"
+        },
+        "contractSize": {
+          "$ref": "#/components/schemas/NullableNumberInterval"
+        },
+        "coupon": {
+          "$ref": "#/components/schemas/NullableNumberInterval"
+        },
+        "expiration": {
+          "$ref": "#/components/schemas/NullableDateInterval"
+        },
+        "maturity": {
+          "$ref": "#/components/schemas/NullableDateInterval"
+        },
+        "stateCode": {
+          "$ref": "#/components/schemas/StateCode"
+        }
+      }
+    },
+    "BulkMappingJob": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/MappingJob"
+      }
+    },
+    "BulkMappingJobResult": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/MappingJobResult"
+      }
+    },
+    "SearchResponse": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/SearchResponseElement"
+      }
+    },
+    "FilterResponse": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/FilterResponseElement"
+      }
+    },
+    "Value400ResponseHtml": {
+      "type": "string"
+    },
+    "Value401ResponseHtml": {
+      "type": "string",
+      "example": "Invalid API key."
+    },
+    "Value404ResponseHtml": {
+      "type": "string",
+      "example": "Invalid url."
+    },
+    "Value405ResponseHtml": {
+      "type": "string",
+      "example": "Invalid HTTP method."
+    },
+    "Value406ResponseHtml": {
+      "type": "string",
+      "example": "Unsupported \u0027Accept\u0027 type."
+    },
+    "Value413ResponseHtml": {
+      "type": "string",
+      "example": "Payload too large."
+    },
+    "Value415ResponseHtml": {
+      "type": "string",
+      "example": "Invalid Content-Type. Should be text/json or application/json with valid charset."
+    },
+    "Value429ResponseHtml": {
+      "type": "string",
+      "example": "Rate limit reached. Please back off your requests."
+    },
+    "Value500ResponseHtml": {
+      "type": "string",
+      "example": "Internal server error."
+    },
+    "Value503ResponseHtml": {
+      "type": "string",
+      "example": "Service Unavailable."
+    },
+    "PostMapping400HtmlResponse": {
+      "type": "string"
+    },
+    "PostMapping401HtmlResponse": {
+      "type": "string",
+      "example": "Invalid API key."
+    },
+    "PostMapping405HtmlResponse": {
+      "type": "string",
+      "example": "Invalid HTTP method."
+    },
+    "PostMapping406HtmlResponse": {
+      "type": "string",
+      "example": "Unsupported \u0027Accept\u0027 type."
+    },
+    "PostMapping415HtmlResponse": {
+      "type": "string",
+      "example": "Invalid Content-Type. Should be text/json or application/json with valid charset."
+    },
+    "PostMapping429HtmlResponse": {
+      "type": "string",
+      "example": "Rate limit reached. Please back off your requests."
+    },
+    "PostMapping500HtmlResponse": {
+      "type": "string",
+      "example": "Internal server error."
+    },
+    "PostMapping503HtmlResponse": {
+      "type": "string",
+      "example": "Service Unavailable."
+    },
+    "GetMappingValuesByKey400HtmlResponse": {
+      "type": "string"
+    },
+    "GetMappingValuesByKey401HtmlResponse": {
+      "type": "string",
+      "example": "Invalid API key."
+    },
+    "GetMappingValuesByKey405HtmlResponse": {
+      "type": "string",
+      "example": "Invalid HTTP method."
+    },
+    "GetMappingValuesByKey406HtmlResponse": {
+      "type": "string",
+      "example": "Unsupported \u0027Accept\u0027 type."
+    },
+    "GetMappingValuesByKey415HtmlResponse": {
+      "type": "string",
+      "example": "Invalid Content-Type. Should be text/json or application/json with valid charset."
+    },
+    "GetMappingValuesByKey429HtmlResponse": {
+      "type": "string",
+      "example": "Rate limit reached. Please back off your requests."
+    },
+    "GetMappingValuesByKey500HtmlResponse": {
+      "type": "string",
+      "example": "Internal server error."
+    },
+    "GetMappingValuesByKey503HtmlResponse": {
+      "type": "string",
+      "example": "Service Unavailable."
+    },
+    "PostSearch400HtmlResponse": {
+      "type": "string"
+    },
+    "PostSearch401HtmlResponse": {
+      "type": "string",
+      "example": "Invalid API key."
+    },
+    "PostSearch405HtmlResponse": {
+      "type": "string",
+      "example": "Invalid HTTP method."
+    },
+    "PostSearch406HtmlResponse": {
+      "type": "string",
+      "example": "Unsupported \u0027Accept\u0027 type."
+    },
+    "PostSearch415HtmlResponse": {
+      "type": "string",
+      "example": "Invalid Content-Type. Should be text/json or application/json with valid charset."
+    },
+    "PostSearch429HtmlResponse": {
+      "type": "string",
+      "example": "Rate limit reached. Please back off your requests."
+    },
+    "PostSearch500HtmlResponse": {
+      "type": "string",
+      "example": "Internal server error."
+    },
+    "PostSearch503HtmlResponse": {
+      "type": "string",
+      "example": "Service Unavailable."
+    },
+    "PostFilter400HtmlResponse": {
+      "type": "string"
+    },
+    "PostFilter401HtmlResponse": {
+      "type": "string",
+      "example": "Invalid API key."
+    },
+    "PostFilter405HtmlResponse": {
+      "type": "string",
+      "example": "Invalid HTTP method."
+    },
+    "PostFilter406HtmlResponse": {
+      "type": "string",
+      "example": "Unsupported \u0027Accept\u0027 type."
+    },
+    "PostFilter415HtmlResponse": {
+      "type": "string",
+      "example": "Invalid Content-Type. Should be text/json or application/json with valid charset."
+    },
+    "PostFilter429HtmlResponse": {
+      "type": "string",
+      "example": "Rate limit reached. Please back off your requests."
+    },
+    "PostFilter500HtmlResponse": {
+      "type": "string",
+      "example": "Internal server error."
+    },
+    "PostFilter503HtmlResponse": {
+      "type": "string",
+      "example": "Service Unavailable."
+    },
+    "ExamplePayload": {
+      "type": "object",
+      "description": "Placeholder schema for path example refs"
+    }
+  }
+}
